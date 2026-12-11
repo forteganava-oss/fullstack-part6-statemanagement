@@ -31,7 +31,7 @@ const useAnecdoteStore = create((set, get) => ({
       )
       useNotificationStore
         .getState()
-        .actions.notify(`You voted '${anecdote.content}'`)
+        .actions.notify(`you voted '${anecdote.content}'`)
     },
     add: async (content) => {
       const newAnecdote = await anecdoteService.createNew({ content: content, votes: 0 })
