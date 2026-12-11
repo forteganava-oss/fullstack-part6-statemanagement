@@ -1,25 +1,46 @@
 import anecdoteService from './services/anecdotes'
 import { create } from 'zustand'
+let clearTime = null
 
+export const useNotificationStore = create((set) => ({
+  message: null,
+  actions: {
+    notify: (message) => {
+      if (clearTime) clearTimeout(clearTime)
 
-
+      set({ message })
+      clearTime = setTimeout(() => {
+        set({ message: null })
+        clearTime = null
+      }, 5000)
+    },
+  },
+}))
 const useAnecdoteStore = create((set,get) => ({
   anecdotes: [],
   filter: '',
   actions: {
-    vote: async (id) => {
+   vote: async (id) => {
       const anecdote = get().anecdotes.find(n => n.id === id)
       const updated = await anecdoteService.update(id,{...anecdote, votes: anecdote.votes +1})
+      
       set(state => ({
         anecdotes: state.anecdotes.map(an => an.id === id ? updated : an)
       })
     )
+      useNotificationStore
+      .getState()
+      .actions.notify(`You voted '${anecdote.content}'`)
     },
     add: async (content) => {
       const newAnecdote = await anecdoteService.createNew({content: content, votes: 0})
       set(
       state => ({ anecdotes : [...state.anecdotes, newAnecdote] })
+     
     )
+    useNotificationStore
+     .getState()
+     .actions.notify('A new note was created.')
     },
     setFilter: value => set(()=> ({filter: value})),
     initialize: async () => {
@@ -35,4 +56,6 @@ export const useAnecdotes = () => {
   return anecdotes.filter(anec => anec.content.includes(filter))
 }
 export const useFilter = () => useAnecdoteStore((state) => state.filter)
+export const useMessage = () => useNotificationStore((state) => state.message)
+export const useNotificationActions = () => useNotificationStore((state)=> state.actions)
 export const useAnecdotesActions = () => useAnecdoteStore((state) => state.actions)
