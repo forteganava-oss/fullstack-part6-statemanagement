@@ -1,6 +1,6 @@
 
 import { create } from 'zustand'
-import anecdotes from './services/anecdotes';
+
 
 
 const useAnecdoteStore = create((set) => ({
@@ -15,7 +15,7 @@ const useAnecdoteStore = create((set) => ({
       })
     ),
     add: anecdote => set(
-      state => ({ anecdotes : [...state.anecdotes, asObject(anecdote)] })
+      state => ({ anecdotes : [...state.anecdotes, anecdote] })
     ),
     setFilter: value => set(()=> ({filter: value})),
     initialize: anecdotes => set(() => ({anecdotes}))
