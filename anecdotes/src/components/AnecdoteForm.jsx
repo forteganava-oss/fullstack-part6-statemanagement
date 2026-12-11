@@ -1,13 +1,11 @@
 import {useAnecdotesActions} from '../store'
-import anecdoteService from '../services/anecdotes'
 
 const AnecdoteForm = () => {
     const {add} = useAnecdotesActions()
     const addAnecdote = async (e) => {
     e.preventDefault()
-    const anecdoteToAdd = {"content":  e.target.anecdote.value, "votes": 0}
-    const newAnecdote = await anecdoteService.createNew(anecdoteToAdd)
-    add(newAnecdote)
+    const content = e.target.anecdote.value
+    await add(content)
     e.target.reset()
   }
     return (

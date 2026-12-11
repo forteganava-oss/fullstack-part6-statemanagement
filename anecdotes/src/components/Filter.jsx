@@ -3,7 +3,7 @@ import {useFilter, useAnecdotesActions} from '../store'
 
 
 const Filter = () => {
-    const {filter} = useFilter()
+    const filter = useFilter()
     const {setFilter} = useAnecdotesActions()
     const handleChange = (e) => {
         setFilter(e.target.value)

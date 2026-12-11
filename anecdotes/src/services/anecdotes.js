@@ -21,4 +21,16 @@ const createNew = async (anecdote) => {
     return await response.json()
 }
 
-export default {getAll, createNew}
+const update = async (id,anecdote) => {
+    const response = await fetch(`${baseUrl}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json'},
+        body: JSON.stringify(anecdote)
+    })
+    if (!response.ok) {
+        throw new Error('Could not update votes')
+    }
+    return await response.json()
+}
+
+export default {getAll, createNew, update}

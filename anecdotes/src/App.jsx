@@ -3,13 +3,13 @@ import AnecdoteForm from './components/AnecdoteForm'
 import AnecdoteList from './components/AnecdoteList'
 import Filter from './components/Filter'
 import { useAnecdotesActions } from './store';
-import anecdoteService from './services/anecdotes'
+
 
 const App = () => {
 
   const {initialize} = useAnecdotesActions()
   useEffect(()=>{
-    anecdoteService.getAll().then(anecdotes => initialize(anecdotes))
+    initialize()
   },[initialize])
   
   
