@@ -1,5 +1,5 @@
-import { describe,it,expect,beforeEach,vi } from 'vitest'
-import { render, renderHook, screen, act} from '@testing-library/react'
+import { describe,it,expect,beforeEach,afterEach,vi } from 'vitest'
+import { cleanup, render, renderHook, screen, act} from '@testing-library/react'
 import { createElement } from 'react'
 
 vi.mock('../services/anecdotes', ()=> ({
@@ -19,6 +19,7 @@ beforeEach(()=>{
     useAnecdoteStore.setState({anecdotes: [], filter: ''})
     vi.clearAllMocks()
 })
+afterEach(cleanup)
 
 describe('useAnecdoteActions', ()=>{
     it('initialize anecdotes from the backend', async () => {
@@ -51,5 +52,28 @@ describe('AnecdoteList', () => {
             .map(item => item.firstElementChild.textContent)
 
         expect(renderedContents).toEqual(['Most', 'Medium', 'Less'])
+    })
+
+    it('renders only anecdotes matching the store filter', () => {
+        useAnecdoteStore.setState({
+            filter: 'bike',
+            anecdotes: [
+                {id: 1, content: 'Most accidents occur by bike, they are fragile', votes: 0},
+                {id: 2, content: 'Pogacar is the best rider with a great bike', votes: 3},
+                {id: 3, content: 'Great riders won the tour of France', votes: 7},
+            ],
+        })
+
+        render(createElement(AnecdoteList))
+
+        const renderedContents = screen
+            .getAllByTestId('anecdote-item')
+            .map(item => item.firstElementChild.textContent)
+
+        expect(renderedContents).toEqual([
+            'Pogacar is the best rider with a great bike',
+            'Most accidents occur by bike, they are fragile',
+        ])
+        expect(screen.queryByText('Great riders won the tour of France')).toBeNull()
     })
 })
