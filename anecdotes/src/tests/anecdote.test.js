@@ -1,5 +1,6 @@
 import { describe,it,expect,beforeEach,vi } from 'vitest'
-import { renderHook, act} from '@testing-library/react'
+import { render, renderHook, screen, act} from '@testing-library/react'
+import { createElement } from 'react'
 
 vi.mock('../services/anecdotes', ()=> ({
     default: {
@@ -11,7 +12,8 @@ vi.mock('../services/anecdotes', ()=> ({
 }))
 
 import anecdoteService from '../services/anecdotes'
-import useAnecdoteStore, {useAnecdotes,useFilter,useAnecdotesActions} from '../store'
+import AnecdoteList from '../components/AnecdoteList'
+import useAnecdoteStore, {useAnecdotes,useAnecdotesActions} from '../store'
 
 beforeEach(()=>{
     useAnecdoteStore.setState({anecdotes: [], filter: ''})
@@ -29,5 +31,25 @@ describe('useAnecdoteActions', ()=>{
         const {result: anecdotesResult} = renderHook(()=> useAnecdotes())
         expect(anecdotesResult.current).toEqual(mockAnecdotes) 
          
+    })
+})
+
+describe('AnecdoteList', () => {
+    it('renders anecdotes from the store in descending vote order', () => {
+        useAnecdoteStore.setState({
+            anecdotes: [
+                {id: 1, content: 'Less', votes: 1},
+                {id: 2, content: 'Most', votes: 7},
+                {id: 3, content: 'Medium', votes: 4},
+            ],
+        })
+
+        render(createElement(AnecdoteList))
+
+        const renderedContents = screen
+            .getAllByTestId('anecdote-item')
+            .map(item => item.firstElementChild.textContent)
+
+        expect(renderedContents).toEqual(['Most', 'Medium', 'Less'])
     })
 })

@@ -66,7 +66,7 @@ const useAnecdoteStore = create((set, get) => ({
 export const useAnecdotes = () => {
   const anecdotes = useAnecdoteStore((state) => state.anecdotes)
   const filter = useAnecdoteStore((state) => state.filter)
-  return anecdotes.filter(anec => anec.content.includes(filter))
+  return anecdotes.filter(anec => anec.content.includes(filter)).toSorted((a,b) => b.votes - a.votes)
 }
 export const useFilter = () => useAnecdoteStore((state) => state.filter)
 export const useMessage = () => useNotificationStore((state) => state.message)

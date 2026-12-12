@@ -4,12 +4,12 @@ const AnecdoteList = () => {
 
   const anecdotes = useAnecdotes()
   const { vote, remove } = useAnecdotesActions()
-  const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes)
+  
 
   return (
     <>
-      {sortedAnecdotes.map((anecdote) => (
-        <div key={anecdote.id}>
+      {anecdotes.map((anecdote) => (
+        <div key={anecdote.id} data-testid="anecdote-item">
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
