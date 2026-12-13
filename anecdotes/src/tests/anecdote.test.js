@@ -88,5 +88,5 @@ describe('AnecdoteList', () => {
             'Most accidents occur by bike, they are fragile',
         ])
         expect(screen.queryByText('Great riders won the tour of France')).toBeNull()
-    })
+    })    
 })
