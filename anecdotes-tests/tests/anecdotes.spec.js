@@ -1,10 +1,5 @@
 import { test, expect } from "@playwright/test"
-import { writeFileSync } from "node:fs"
-import { fileURLToPath } from "node:url"
-import path from "node:path"
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const dbPath = path.join(__dirname, "..", "db-test.json")
+const apiUrl = "http://localhost:3001/anecdotes"
 
 // Kept in sync with db.json, deliberately NOT sorted by votes so that
 // sorting behaviour actually has something to prove.
@@ -21,17 +16,29 @@ const sortedContents = [...initialAnecdotes]
   .sort((a, b) => b.votes - a.votes)
   .map((a) => a.content)
 
-// json-server watches db.json and reloads it on change, but the reload is
-// async, so poll the API until it reflects the reset data before continuing.
 const resetDb = async ({ request }) => {
-  writeFileSync(dbPath, JSON.stringify({ anecdotes: initialAnecdotes }, null, 2))
+  const response = await request.get(apiUrl)
+  const existingAnecdotes = await response.json()
 
-  await expect(async () => {
-    const response = await request.get("http://localhost:3001/anecdotes")
-    const data = await response.json()
-    expect(data).toHaveLength(initialAnecdotes.length)
-    expect(data.every((a) => a.votes === initialAnecdotes.find((i) => i.id === a.id)?.votes)).toBe(true)
-  }).toPass({ timeout: 10000 })
+  for (const anecdote of existingAnecdotes) {
+    const deleted = await request.delete(`${apiUrl}/${anecdote.id}`)
+    expect(deleted.ok()).toBe(true)
+  }
+
+  for (const anecdote of initialAnecdotes) {
+    const created = await request.post(apiUrl, {
+      data: { content: anecdote.content, votes: anecdote.votes },
+    })
+    expect(created.ok()).toBe(true)
+  }
+
+  const resetResponse = await request.get(apiUrl)
+  const resetAnecdotes = await resetResponse.json()
+  expect(resetAnecdotes).toHaveLength(initialAnecdotes.length)
+  for (const anecdote of initialAnecdotes) {
+    const resetAnecdote = resetAnecdotes.find((item) => item.content === anecdote.content)
+    expect(resetAnecdote?.votes).toBe(anecdote.votes)
+  }
 }
 
 // The block that wraps one anecdote's content and its "has N votes / vote / delete" row.
