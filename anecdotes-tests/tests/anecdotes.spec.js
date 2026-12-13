@@ -12,7 +12,7 @@ const initialAnecdotes = [
 ]
 
 // Anecdotes sorted descending by votes, the order the app should display them in.
-const sortedContents = [...initialAnecdotes]
+const sortedContents = [...initialAnecdotes] 
   .sort((a, b) => b.votes - a.votes)
   .map((a) => a.content)
 
