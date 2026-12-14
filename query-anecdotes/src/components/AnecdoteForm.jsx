@@ -1,9 +1,11 @@
+import {useAnecdotes} from '../hooks/useAnecdotes'
 const AnecdoteForm = () => {
+  const {addAnecdote: addAnecdoteServer} = useAnecdotes()
   const onCreate = (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    console.log('new anecdote')
+    addAnecdoteServer(content)
   }
 
   return (
