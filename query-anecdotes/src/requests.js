@@ -13,24 +13,26 @@ export const getAnecdotes = async () => {
 }
 
 export const createAnecdote = async (newAnecdote) => {
-        const options = {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(newAnecdote)
-        }
-        const response = await fetch(baseUrl, options)
-        if (!response.ok) { const errorData = await response.json().catch(() => null)
-    throw new Error(errorData?.error || 'Failed to create Anecdote') }
-        return await response.json()
+    const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newAnecdote)
+    }
+    const response = await fetch(baseUrl, options)
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => null)
+        throw new Error(errorData?.error || 'Failed to create Anecdote')
+    }
+    return await response.json()
 
+}
+export const updateAnecdote = async (updatedAnecdote) => {
+    const options = {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updatedAnecdote)
     }
-    export const updateAnecdote = async (updatedAnecdote) => {
-        const options = {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(updatedAnecdote)
-        }
-        const response = await fetch(`${baseUrl}/${updatedAnecdote.id}`, options)
-        if (!response.ok) { throw new Error('Failed to update Anecdote') }
-        return await response.json()
-    }
+    const response = await fetch(`${baseUrl}/${updatedAnecdote.id}`, options)
+    if (!response.ok) { throw new Error('Failed to update Anecdote') }
+    return await response.json()
+}

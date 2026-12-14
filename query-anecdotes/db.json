@@ -32,13 +32,18 @@
     },
     {
       "content": "my new anecdote",
-      "votes": 0,
+      "votes": 4,
       "id": "bab62b02-490c-4d45-8a06-8782f342068c"
     },
     {
       "content": "Generate a new query anecdote with tanstack",
-      "votes": 0,
+      "votes": 9,
       "id": "87686406-9d62-4583-993b-596634803d8b"
+    },
+    {
+      "content": "a new anecdote is created",
+      "votes": 0,
+      "id": "d54c0c8d-b74a-4762-b6c5-bd17d63dd998"
     }
   ]
 }
