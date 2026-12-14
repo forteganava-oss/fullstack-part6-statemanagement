@@ -10,6 +10,7 @@ export const getAnecdotes = async () => {
         ...anecdote,
         votes: anecdote.votes ?? 0,
     }))
+}
 
 export const createAnecdote = async (newAnecdote) => {
         const options = {
@@ -18,7 +19,8 @@ export const createAnecdote = async (newAnecdote) => {
             body: JSON.stringify(newAnecdote)
         }
         const response = await fetch(baseUrl, options)
-        if (!response.ok) { throw new Error('Failed to create Anecdote') }
+        if (!response.ok) { const errorData = await response.json().catch(() => null)
+    throw new Error(errorData?.error || 'Failed to create Anecdote') }
         return await response.json()
 
     }

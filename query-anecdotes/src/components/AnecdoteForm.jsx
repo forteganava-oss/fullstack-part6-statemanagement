@@ -12,7 +12,7 @@ const AnecdoteForm = () => {
     <div>
       <h3>create new</h3>
       <form onSubmit={onCreate}>
-        <input name="anecdote" />
+        <input name="anecdote" defaultValue={'Generate a new query anecdote with tanstack'} />
         <button type="submit">create</button>
       </form>
     </div>
