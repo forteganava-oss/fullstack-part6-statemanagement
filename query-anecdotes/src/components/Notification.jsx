@@ -1,14 +1,17 @@
+import useAnecdoteContext from '../hooks/useAnecdoteContext'
+
 const Notification = () => {
   const style = {
-    border: "solid",
+    border: "solid green 2px",
     padding: 10,
-    borderWidth: 1,
+    maxWidth: '400px',
     marginBottom: 5,
   }
+  const {message} = useAnecdoteContext()
 
-  if (true) return null
+  if (!message) return null
 
-  return <div data-testid="notification" style={style}></div>
+  return <div data-testid="notification" style={style}>{message}</div>
 }
 
 export default Notification

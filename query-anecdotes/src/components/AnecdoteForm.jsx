@@ -1,18 +1,28 @@
 import {useAnecdotes} from '../hooks/useAnecdotes'
+import useAnecdoteContext from '../hooks/useAnecdoteContext'
 const AnecdoteForm = () => {
   const {addAnecdote: addAnecdoteServer} = useAnecdotes()
+  const {setMessage} = useAnecdoteContext()
   const onCreate = (event) => {
     event.preventDefault()
-    const content = event.target.anecdote.value.trim() ?? 'New anecdote automatically generated'
-    event.target.reset()
-    addAnecdoteServer(content)
+    const input = event.target.anecdote
+    const content = input.value.trim()
+    
+    addAnecdoteServer(content, {
+      onSuccess: () => {
+        event.target.anecdote.value = ''
+        setMessage('new anecdote created')
+        setTimeout(() => {
+          setMessage(null)
+        }, 5000)
+    }})
   }
 
   return (
     <div>
       <h3>create new</h3>
       <form onSubmit={onCreate}>
-        <input name="anecdote"  />
+        <input name="anecdote" defaultValue={'new anecdote generated'} />
         <button type="submit">create</button>
       </form>
     </div>
