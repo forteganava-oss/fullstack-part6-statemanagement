@@ -2,7 +2,7 @@ import {useAnecdotes} from '../hooks/useAnecdotes'
 import useAnecdoteContext from '../hooks/useAnecdoteContext'
 const AnecdoteForm = () => {
   const {addAnecdote: addAnecdoteServer} = useAnecdotes()
-  const {setMessage} = useAnecdoteContext()
+  const {notify} = useAnecdoteContext()
   const onCreate = (event) => {
     event.preventDefault()
     const input = event.target.anecdote
@@ -11,10 +11,10 @@ const AnecdoteForm = () => {
     addAnecdoteServer(content, {
       onSuccess: () => {
         event.target.anecdote.value = ''
-        setMessage('new anecdote created')
-        setTimeout(() => {
-          setMessage(null)
-        }, 5000)
+        notify({text: 'new anecdote created', type: 'success'})
+            },
+      onError: (error) => {
+        notify({text: error.message, type: 'error'})
     }})
   }
 
